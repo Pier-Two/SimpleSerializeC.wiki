@@ -1,6 +1,6 @@
 # Performance
 
-The following results were benchmarked on a MacBook Pro with an Apple M1 Pro chip and an 8-core CPU.
+The following results were collected on a MacBook Pro with an Apple M1 Pro chip and an 8-core CPU.
 
 ### Serialization
 
