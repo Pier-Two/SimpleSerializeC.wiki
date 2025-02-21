@@ -1,6 +1,6 @@
 # Performance
 
-The following results were collected on a MacBook Pro with an Apple M1 Pro chip and an 8-core CPU.
+The following results were benchmarked on a MacBook Pro with an Apple M1 Pro chip and an 8-core CPU.
 
 ### Serialization
 
@@ -33,6 +33,8 @@ The following results were collected on a MacBook Pro with an Apple M1 Pro chip 
 | ssz_serialize_list_uint256      | 10000      | 4638.512     | 4166.500 | 134916.750    | 2419.078     | 8192         |
 | ssz_serialize_list_bool         | 10000      | 1006.250     | 916.500  | 27875.000     | 479.498      | 65536        |
 
+Most basic integer types have very low average execution times with slight variations in the maximum values. Serialization of bitvectors and bitlists has a higher average cost reflecting the overhead of processing large bit-based structures. Vector and list types generally take longer depending on their maximum allowable size but remain within a reasonable range for each data category.
+
 ### Deserialization
 
 **Table 2: Deserialization benchmark results (execution time in nanoseconds)**
@@ -64,6 +66,8 @@ The following results were collected on a MacBook Pro with an Apple M1 Pro chip 
 | ssz_deserialize_list_uint256    | 10000      | 12074.730    | 10041.750| 1553000.000   | 19054.571    | 8192         |
 | ssz_deserialize_list_bool       | 10000      | 26567.320    | 22583.250| 586083.250    | 13713.177    | 65536        |
 
+Small fixed-size integers again show low average times with minimal deviation. Deserialization of bitvectors is more expensive compared to bitlists due to the overhead of handling large continuous bit arrays. Complex types such as vectors and lists see increased variability in max times when data sizes grow significantly.
+
 ### Merkleization
 
 **Table 3: Merkleization benchmark results (execution time in nanoseconds)**
@@ -75,3 +79,5 @@ The following results were collected on a MacBook Pro with an Apple M1 Pro chip 
 | ssz_pack_bits                   | 10000      | 149.042      | 83.250   | 28708.500     | 436.406      | 1024         |
 | ssz_mix_in_length               | 10000      | 829.609      | 750.000  | 20083.500     | 250.217      | 1            |
 | ssz_mix_in_selector             | 10000      | 853.184      | 708.250  | 25583.250     | 606.369      | 1            |
+
+Merkleization shows significantly higher overhead when dealing with tree hashing of up to 64 elements. Packing operations are very fast reflecting minimal data handling and no intensive hashing. Mixing in length or selector adds moderate overhead compared to simple packing but remains low relative to full Merkleization.
